@@ -1,0 +1,72 @@
+{
+    "name": "katcha/katcha-laravel",
+    "description": "Laravel Package for the Katcha",
+    "homepage": "https://docs.katcha.eu/plugins",
+    "keywords": [
+        "laravel",
+        "katcha",
+        "captcha",
+        "php captcha",
+        "laravel captcha",
+        "laravel package",
+        "persian-captcha"
+    ],
+    "authors": [
+        {
+            "name": "Mohammad Abbasi",
+            "email": "mohammad.v184@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.3",
+        "katcha/katcha-php": "^1.0",
+        "laravel/framework": ">=5.0"
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.6",
+        "orchestra/testbench": "^6.19"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mohammadv184\\Katcha\\Laravel\\": "src"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mohammadv184\\Katcha\\Laravel\\Tests\\": "tests"
+        }
+    },
+    "license": "MIT",
+    "scripts": {
+        "test": "phpunit",
+        "check-style": "phpcs -p --standard=PSR2 --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1 src tests",
+        "fix-style": "phpcbf -p --standard=PSR2 --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1 src tests"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mohammadv184\\Katcha\\Laravel\\KatchaServiceProvider"
+            ],
+            "aliases": {
+                "Katcha": "Mohammadv184\\Katcha\\Laravel\\Facade\\Katcha"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../katcha-php",
+            "options": {
+                "versions": {
+                    "katcha/katcha-php": "1.0.0"
+                }
+            }
+        }
+    ]
+}
