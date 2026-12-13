@@ -29,7 +29,7 @@ For **PHP** integration you can use [mohammadv184/katcha](https://docs.katcha.eu
 You can install the package via composer:
 
 ```bash
-composer install
+composer require katcha/katcha-laravel
 ```
 
 Laravel 5.5 (or greater) uses package auto-discovery, so doesn't require you to manually add the Service Provider, but if you
@@ -166,5 +166,3 @@ Just try to pass `size` and `callback` option to getWidget function. Make sure t
 ## License
 
 The MIT License (MIT). Please see [License File](LICENSE) for more information.
-
-For a Laravel application, register both plugin folders as Composer path repositories in the application before requiring `katcha/katcha-laravel`. Set the path repository versions to match the constraints in the package manifests.

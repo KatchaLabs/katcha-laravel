@@ -57,16 +57,5 @@
     },
     "config": {
         "sort-packages": true
-    },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../katcha-php",
-            "options": {
-                "versions": {
-                    "katcha/katcha-php": "1.0.0"
-                }
-            }
-        }
-    ]
+    }
 }
