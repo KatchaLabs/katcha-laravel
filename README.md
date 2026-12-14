@@ -6,7 +6,7 @@
 Laravel Package for the Katcha
 This package supports `PHP 7.3+`.
 
-For **PHP** integration you can use [mohammadv184/katcha](https://docs.katcha.eu/plugins) package.
+For **PHP** integration you can use [katcha/katcha-php](https://packagist.org/packages/katcha/katcha-php) package.
 
 # List of contents
 
@@ -21,6 +21,7 @@ For **PHP** integration you can use [mohammadv184/katcha](https://docs.katcha.eu
     - [Embed Script in Blade](#Embed-Script-in-Blade)
     - [Form setup](#Form-setup)
     - [Verify submitted data](#Verify-submitted-data)
+  - [Upgrading from 1.x](#upgrading-from-1x)
   - [Credits](#credits)
   - [License](#license)
 
@@ -38,7 +39,7 @@ don't use auto-discovery KatchaServiceProvider must be registered in config/app.
 ```php
 'providers' => [
     ...
-    Mohammadv184\Katcha\Laravel\KatchaServiceProvider::class,
+    Katcha\Laravel\KatchaServiceProvider::class,
 ];
 ```
 
@@ -47,7 +48,7 @@ You can use the facade for shorter code. Add Katcha to your aliases:
 ```php
 'aliases' => [
     ...
-    'Katcha' => Mohammadv184\Katcha\Laravel\Facade\Katcha::class,
+    'Katcha' => Katcha\Laravel\Facade\Katcha::class,
 ];
 ```
 
@@ -58,26 +59,24 @@ You can use the facade for shorter code. Add Katcha to your aliases:
 Create config/katcha.php configuration file using the following artisan command:
 
 ```php
-php artisan vendor:publish --provider="Mohammadv184\Katcha\Laravel\KatchaServiceProvider"
+php artisan vendor:publish --provider="Katcha\Laravel\KatchaServiceProvider"
 ```
 
 ### Set the environment
 
-Open .env file and set `KATCHA_SITE_KEY` and `KATCHA_SECRET_KEY`:
+Set the site key, secret key, and verification URL in your Laravel `.env` file. Use the HTTPS verification URL provided by your Katcha operator.
 
 ```dotenv
 # in your .env file
 KATCHA_SITE_KEY=YOUR_API_SITE_KEY
 KATCHA_SECRET_KEY=YOUR_API_SECRET_KEY
 
-# Optional: Default returned value from verify function
-# when there is an Network or any other unexpected issue.
-KATCHA_VERIFY_EXCEPTION_VALUE=true
+KATCHA_VERIFY_URL=https://your-katcha-service.example/verify
 ```
 
 ### Customize error message
 
-Before starting please add the validation message to `resources/lang/[LANG]/validation.php` file
+To override the default validation message, add the `katcha` entry to your application's validation translations.
 
 ```php
 return [
@@ -116,10 +115,9 @@ _Note : You can pass widget options into getWidget function or katchaWidget dire
 _To see available options on widget see [here](https://docs.katcha.eu#katcha-container-configuration)_
 
 ```html
-<form>
-  @csrf ... @katchaWidget
-  <!-- OR -->
-  {!! Katcha::getWidget() !!}
+<form method="POST">
+  @csrf
+  @katchaWidget
   <input type="submit" />
 </form>
 ```
@@ -158,10 +156,15 @@ Just try to pass `size` and `callback` option to getWidget function. Make sure t
 </form>
 ```
 
+## Upgrading from 1.x
+
+When upgrading from 1.x, update explicit service provider and facade references
+to the `Katcha\Laravel` namespace and rebuild Laravel's configuration cache.
+Verification errors now reject the token.
+
 ## Credits
 
-- [Mohammad Abbasi](https://github.com/mohammadv184)
-- [All Contributors](../../contributors)
+- [Katcha contributors](https://github.com/KatchaLabs/katcha-laravel/graphs/contributors)
 
 ## License
 

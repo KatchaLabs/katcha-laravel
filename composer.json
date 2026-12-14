@@ -13,13 +13,12 @@
     ],
     "authors": [
         {
-            "name": "Mohammad Abbasi",
-            "email": "mohammad.v184@gmail.com"
+            "name": "Katcha"
         }
     ],
     "require": {
         "php": ">=7.3",
-        "katcha/katcha-php": "^1.0",
+        "katcha/katcha-php": "^2.0",
         "laravel/framework": ">=5.0"
     },
     "require-dev": {
@@ -28,7 +27,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Mohammadv184\\Katcha\\Laravel\\": "src"
+            "Katcha\\Laravel\\": "src"
         },
         "files": [
             "src/helpers.php"
@@ -36,7 +35,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Mohammadv184\\Katcha\\Laravel\\Tests\\": "tests"
+            "Katcha\\Laravel\\Tests\\": "tests"
         }
     },
     "license": "MIT",
@@ -48,10 +47,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Mohammadv184\\Katcha\\Laravel\\KatchaServiceProvider"
+                "Katcha\\Laravel\\KatchaServiceProvider"
             ],
             "aliases": {
-                "Katcha": "Mohammadv184\\Katcha\\Laravel\\Facade\\Katcha"
+                "Katcha": "Katcha\\Laravel\\Facade\\Katcha"
             }
         }
     },

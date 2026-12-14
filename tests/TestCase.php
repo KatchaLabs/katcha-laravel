@@ -1,6 +1,6 @@
 <?php
 
-namespace Mohammadv184\Katcha\Laravel\Tests;
+namespace Katcha\Laravel\Tests;
 
 use Orchestra\Testbench\TestCase as BaseTestCaseAlias;
 
